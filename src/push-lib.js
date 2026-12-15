@@ -3,7 +3,7 @@
 // ═══════════════════════════════════════════════════════════════════
 
 export const FB_PID = 'stockr-app-65c0e';
-export const FB_KEY = 'AIzaSyBOgX2B9euy64XMO7gBfHWvWctN74Wt2Tc';
+export const FB_KEY = 'AIzaSyCbAeTnEVFMJkk6A9FUdPrruorLfVn3tn0';
 const FS = `https://firestore.googleapis.com/v1/projects/${FB_PID}/databases/(default)/documents`;
 const SITE = { Referer: 'https://elaks.ai/' };
 
