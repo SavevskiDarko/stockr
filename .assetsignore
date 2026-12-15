@@ -1,0 +1,11 @@
+# Files in this repo that must not be served as part of the website
+.git/
+.assetsignore
+src/
+wrangler.jsonc
+firestore.rules
+*.md
+tests/
+node_modules/
+package.json
+package-lock.json

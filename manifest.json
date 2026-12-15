@@ -63,6 +63,12 @@
       "short_name": "Daily Trade",
       "description": "Analyze a stock",
       "url": "./index.html?tab=dt"
+    },
+    {
+      "name": "Trading bot",
+      "short_name": "Bot",
+      "description": "Your trading bot's status",
+      "url": "./index.html?tab=bt"
     }
   ]
 }

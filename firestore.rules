@@ -1,0 +1,74 @@
+rules_version = '2';
+
+// ElaksInsights database rules (v1.17).
+// Paste into Firebase console → Firestore Database → Rules → Publish.
+// Before publishing, replace PASTE_WORKER_UID and PASTE_BOT_UID with the two User UIDs
+// from Authentication → Users.
+//
+// Who can do what:
+//   - you (a verified email) read and write only your own data
+//   - the site Worker reads what push alerts need and keeps its own bookkeeping
+//   - the trading bot writes its status and messages, and reads your commands
+//   - nobody else, and nothing without signing in
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function verified() {
+      return signedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    // Same mapping as emailToKey() in index.html
+    function keyOf(email) { return email.replace('[^a-z0-9]', '_'); }
+    function ownerDoc(key) { return /databases/$(database)/documents/stockr_owners/$(key); }
+    // The verified email that maps to this key AND claimed it first. A look-alike address
+    // that maps to the same key can never claim it a second time.
+    function isOwner(key) {
+      return verified()
+        && keyOf(myEmail()) == key
+        && get(ownerDoc(key)).data.email == myEmail();
+    }
+    function isWorker() { return signedIn() && request.auth.uid == 'PASTE_WORKER_UID'; }
+    function isBot()    { return signedIn() && request.auth.uid == 'PASTE_BOT_UID'; }
+
+    // Which email owns each data key. Created once at first sign-in, never changed.
+    match /stockr_owners/{key} {
+      allow get: if verified() && keyOf(myEmail()) == key;
+      allow create: if verified()
+        && keyOf(myEmail()) == key
+        && request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email == myEmail();
+    }
+
+    // Your app data: portfolios, watchlist, settings, API keys, reports…
+    match /stockr_users/{key}/data/{doc} {
+      allow read, write: if isOwner(key);
+      allow get: if isWorker() && doc in ['alerts', 'watch'];
+    }
+
+    // The trading bot's mailbox inside your space
+    match /stockr_users/{key}/bot/{doc} {
+      allow read: if isOwner(key);
+      allow write: if isOwner(key) && doc == 'commands';
+      allow get: if isBot() && doc in ['commands', 'outbox'];
+      allow write: if isBot() && doc in ['status', 'outbox'];
+      allow get: if isWorker() && doc in ['status', 'outbox'];
+    }
+
+    // Push subscriptions, one document per user
+    match /stockr_push_subs/{key} {
+      allow read, write: if isOwner(key);
+      allow read, update: if isWorker();
+    }
+
+    // The Worker's own bookkeeping (which alerts were already sent)
+    match /stockr_push/{doc} {
+      allow read, write: if isWorker();
+    }
+
+    // Everything else is closed: the old login records (stockr_accounts),
+    // the old shared guest space and anything not listed above.
+  }
+}
