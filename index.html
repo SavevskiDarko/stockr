@@ -67,6 +67,7 @@ if('serviceWorker' in navigator && !location.hostname.includes('claudeuserconten
   --p:#5b5bf0;--pd:#4a45e0;--pl:#eeeefe;--pl2:#e0e0fc;
   /* Semantic — desaturated, harmonious with primary */
   --g:#16b981;--gl:#e8faf2;--r:#f24d6a;--rl:#fdecf0;--a:#f7a83c;--al:#fef3e3;
+  --g-ink:#067a55;--r-ink:#c42847;--a-ink:#985a00; /* text on the tints above */
   /* Neutrals — cool indigo-tinted slate (same temperature as primary) */
   --t:#13152b;--t2:#3a3e5c;--t3:#6c7193;--t4:#a4a8c8;
   --b:#eaeaf4;--b2:#dcdcec;--bg:#f5f5fb;--w:#fff;--card:#ffffff;
@@ -611,7 +612,7 @@ input,button,select{font-family:'Montserrat',sans-serif;}
 
 
 /* ── DARK MODE ────────────────────────────────── */
-[data-theme="dark"]{--bg:#0f1019;--b:#262838;--b2:#33364a;--t:#f4f5fa;--t2:#c4c8dd;--t3:#9398b5;--t4:#6b6f8c;--card:#1a1c29;--pl:#23223f;--pl2:#2c2a4d;--gl:#142b26;--rl:#351d28;--al:#352a18;}
+[data-theme="dark"]{--bg:#0f1019;--b:#262838;--b2:#33364a;--t:#f4f5fa;--t2:#c4c8dd;--t3:#9398b5;--t4:#6b6f8c;--card:#1a1c29;--pl:#23223f;--pl2:#2c2a4d;--gl:#142b26;--rl:#351d28;--al:#352a18;--g-ink:#34d399;--r-ink:#fb7185;--a-ink:#fbbf24;}
 [data-theme="dark"] body{background:#0f172a;}
 [data-theme="dark"] .hdr{background:linear-gradient(135deg,#3730a3,#4338ca);}
 [data-theme="dark"] .tabs{background:#0f172a;border-color:#1e293b;}
@@ -722,6 +723,99 @@ button:active{transform:scale(0.97);}
   user-select:none;
   pointer-events:none;
 }
+/* ── TRADING BOT TAB ── */
+.bot-wrap{max-width:880px;margin:0 auto;padding:18px 16px 110px;}
+.bot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px;}
+.bot-title{font-size:18px;font-weight:800;color:var(--t);}
+.bot-refresh{background:var(--card);border:1px solid var(--b);color:var(--t2);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;min-height:36px;}
+.bot-card{background:var(--card);border:1px solid var(--b);border-radius:var(--rad);padding:16px;margin-bottom:12px;box-shadow:var(--sh-sm);}
+.bot-sec{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:2px;margin:18px 2px 8px;text-transform:uppercase;}
+.bot-hero-top{display:flex;align-items:flex-start;gap:12px;}
+.bot-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;margin-top:6px;background:var(--t4);}
+.bot-running .bot-dot{background:var(--g);animation:botPulse 2.4s ease-out infinite;}
+.bot-offline .bot-dot,.bot-late .bot-dot{background:var(--r);}
+@keyframes botPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--g) 45%,transparent);}70%{box-shadow:0 0 0 9px transparent;}100%{box-shadow:0 0 0 0 transparent;}}
+@media (prefers-reduced-motion:reduce){.bot-running .bot-dot{animation:none;}}
+.bot-state{font-size:20px;font-weight:800;color:var(--t);line-height:1.25;}
+.bot-offline .bot-state,.bot-late .bot-state{color:var(--r-ink);}
+.bot-hero.bot-offline,.bot-hero.bot-late{border-color:var(--r);}
+.bot-sub{font-size:12px;color:var(--t3);margin-top:3px;line-height:1.55;}
+.bot-mode{margin-left:auto;flex-shrink:0;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:20px;background:var(--pl);color:var(--p);}
+.bot-mode.live{background:var(--rl);color:var(--r-ink);}
+.bot-flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.bot-flag{font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:20px;line-height:1.35;}
+.bot-flag.warn{background:var(--al);color:var(--a-ink);}
+.bot-flag.bad{background:var(--rl);color:var(--r-ink);}
+.bot-money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--b);}
+.bot-k{font-size:11px;color:var(--t3);font-weight:600;line-height:1.3;}
+.bot-v{font-size:16px;font-weight:800;color:var(--t);margin-top:3px;font-variant-numeric:tabular-nums;}
+.bot-v small{font-size:11px;font-weight:700;}
+.bot-up{color:var(--g-ink)!important;}.bot-dn{color:var(--r-ink)!important;}
+.bot-actions{display:flex;gap:8px;}
+.bot-btn{flex:1;min-height:44px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1.5px solid var(--b2);background:var(--card);color:var(--t2);padding:10px 12px;}
+.bot-btn.pause{border-color:var(--a);color:var(--a-ink);background:var(--al);}
+.bot-btn.go{border-color:var(--g);color:var(--g-ink);background:var(--gl);}
+.bot-btn.primary{border-color:var(--p);background:var(--p);color:#fff;}
+.bot-btn:disabled{opacity:.55;cursor:default;}
+.bot-btn:focus-visible,.bot-refresh:focus-visible,.bot-set input:focus-visible{outline:2px solid var(--p);outline-offset:2px;}
+.bot-hint{font-size:11.5px;color:var(--t3);margin-top:10px;line-height:1.5;}
+.bot-ack{font-size:12px;font-weight:600;margin-top:10px;padding:9px 11px;border-radius:10px;line-height:1.45;}
+.bot-ack.ok{background:var(--gl);color:var(--g-ink);}.bot-ack.err{background:var(--rl);color:var(--r-ink);}
+.bot-ack.wait{background:var(--pl);color:var(--p);}
+.bot-grid{display:grid;grid-template-columns:1fr;gap:0 14px;}
+@media(min-width:900px){.bot-grid{grid-template-columns:1fr 1fr;align-items:start;}}
+.bot-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;}
+.bot-item{padding:11px 0;border-top:1px solid var(--b);}
+.bot-item:first-child{border-top:none;padding-top:0;}
+.bot-sym{font-size:14px;font-weight:800;color:var(--t);}
+.bot-tag{font-size:10px;font-weight:700;color:var(--t3);background:var(--bg);border:1px solid var(--b);border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:1px;}
+.bot-num{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--t);white-space:nowrap;}
+.bot-meta{font-size:11.5px;color:var(--t3);margin-top:4px;line-height:1.5;font-variant-numeric:tabular-nums;}
+.bot-muted{font-size:12.5px;color:var(--t3);line-height:1.55;}
+.bot-plan-head{font-size:12.5px;color:var(--t2);margin-bottom:10px;line-height:1.5;}
+.bot-ruler{position:relative;height:6px;border-radius:6px;background:var(--bg);border:1px solid var(--b);margin:12px 0 5px;}
+.bot-ruler .fill{position:absolute;top:-1px;bottom:-1px;border-radius:6px;}
+.bot-ruler .fill.up{background:var(--g);}.bot-ruler .fill.dn{background:var(--r);}
+.bot-ruler .entry{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--t4);border-radius:2px;}
+.bot-ruler .now{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--t);border:2px solid var(--card);}
+.bot-ruler-lbl{position:relative;height:13px;font-size:10px;color:var(--t4);font-weight:600;}
+.bot-ruler-lbl span{position:absolute;transform:translateX(-50%);white-space:nowrap;}
+.bot-ruler-lbl span:first-child{transform:none;}.bot-ruler-lbl span:last-child{transform:translateX(-100%);}
+.bot-sched{margin-top:12px;padding-top:10px;border-top:1px solid var(--b);}
+.bot-sched-row{display:flex;gap:10px;font-size:12px;color:var(--t2);padding:3px 0;align-items:center;}
+.bot-sched-row b{font-variant-numeric:tabular-nums;width:42px;color:var(--t);}
+.bot-sched-row.done{color:var(--t4);}.bot-sched-row.done b{color:var(--t4);}
+.bot-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+@media(max-width:520px){.bot-stats{grid-template-columns:1fr 1fr;}.bot-money{grid-template-columns:1fr 1fr;}.bot-money>div:last-child{grid-column:1/-1;}}
+.bot-check{display:flex;gap:8px;font-size:12px;color:var(--t2);padding:4px 0;line-height:1.45;}
+.bot-check .ic{width:18px;flex-shrink:0;font-weight:800;}
+.bot-check.ok .ic{color:var(--g-ink);}.bot-check.no .ic{color:var(--t4);}
+.bot-msg-t{font-size:12.5px;font-weight:700;color:var(--t);}
+.bot-msg-b{font-size:12px;color:var(--t3);white-space:pre-line;margin-top:3px;line-height:1.5;}
+.bot-msg-when{font-size:10.5px;color:var(--t4);white-space:nowrap;}
+.bot-empty{text-align:center;padding:34px 18px;}
+.bot-empty .ic{font-size:40px;margin-bottom:10px;}
+.bot-empty h3{font-size:16px;font-weight:800;color:var(--t);margin-bottom:6px;}
+.bot-empty p{font-size:12.5px;color:var(--t3);line-height:1.6;max-width:420px;margin:0 auto;}
+.bot-steps{text-align:left;max-width:460px;margin:16px auto 0;font-size:12.5px;color:var(--t2);line-height:1.6;padding-left:20px;}
+.bot-steps li{margin-bottom:8px;}
+.bot-steps code{font-size:11.5px;background:var(--bg);border:1px solid var(--b);border-radius:6px;padding:1px 5px;word-break:break-all;}
+.bot-set{background:var(--card);border-radius:20px;padding:20px;max-width:460px;width:100%;box-shadow:var(--sh-lg);max-height:92vh;display:flex;flex-direction:column;}
+.bot-set-title{font-size:16px;font-weight:800;color:var(--t);}
+.bot-set-sub{font-size:12px;color:var(--t3);margin-top:4px;line-height:1.5;}
+.bot-set-body{overflow-y:auto;margin:12px -4px 0;padding:0 4px;}
+.bot-set-g{font-size:10px;font-weight:700;color:var(--t3);letter-spacing:2px;margin:14px 0 4px;text-transform:uppercase;}
+.bot-set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--b);font-size:13px;color:var(--t);font-weight:600;cursor:pointer;}
+.bot-set-row small{display:block;font-size:10.5px;color:var(--t4);font-weight:600;margin-top:1px;}
+.bot-set-in{display:flex;align-items:center;gap:6px;}
+.bot-set-in input{width:86px;background:var(--bg);border:1.5px solid var(--b2);border-radius:10px;padding:9px 10px;font-size:15px;font-weight:700;color:var(--t);text-align:right;font-family:inherit;}
+.bot-set-in em{font-style:normal;font-size:12px;color:var(--t3);width:30px;}
+.bot-set-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--p);flex-shrink:0;}
+.bot-pend{display:inline-block;font-size:10px;font-weight:700;color:var(--a-ink);background:var(--al);border-radius:20px;padding:1px 7px;margin-left:6px;}
+.bot-set-pin{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--b);font-size:13px;font-weight:700;color:var(--t);}
+.bot-set-pin input{width:150px;background:var(--bg);border:1.5px solid var(--b2);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:700;color:var(--t);font-family:inherit;letter-spacing:3px;}
+.bot-set-warn{font-size:11.5px;color:var(--a-ink);background:var(--al);border-radius:10px;padding:8px 10px;margin-top:10px;line-height:1.45;}
+.bot-set-actions{display:flex;gap:8px;margin-top:14px;}
 </style>
 <!-- Firebase Auth SDK (compat) — for Google Sign-In -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -840,6 +934,7 @@ button:active{transform:scale(0.97);}
     <button class="tb" id="tbrp" onclick="ST('rp')">📊 Reports</button>
     <button class="tb" id="tbdt" onclick="ST('dt')">⚡ Daily Trade</button>
     <button class="tb" id="tbmp" onclick="ST('mp')">📋 Daily Prep</button>
+    <button class="tb" id="tbbt" onclick="ST('bt')">🤖 Bot</button>
     <button class="tb" id="tbpr" onclick="ST('pr')">👤 Profile</button>
   </div>
 
@@ -869,6 +964,7 @@ button:active{transform:scale(0.97);}
     <button id="bnirp" onclick="ST('rp')" style="display:none;"></button>
     <button id="bnipr" onclick="ST('pr')" style="display:none;"></button>
     <button id="bnimp" onclick="ST('mp')" style="display:none;"></button>
+    <button id="bnibt" onclick="ST('bt')" style="display:none;"></button>
   </nav>
 
   <!-- MORE MENU SHEET (mobile) -->
@@ -882,6 +978,9 @@ button:active{transform:scale(0.97);}
         </button>
         <button class="more-item" onclick="ST('mp');closeMoreMenu()">
           <span style="font-size:20px;">📋</span><span>Daily Prep</span>
+        </button>
+        <button class="more-item" onclick="ST('bt');closeMoreMenu()">
+          <span style="font-size:20px;">🤖</span><span>Trading bot</span>
         </button>
         <button class="more-item" onclick="ST('pr');closeMoreMenu()">
           <span style="font-size:20px;">👤</span><span>Profile</span>
@@ -1036,6 +1135,11 @@ button:active{transform:scale(0.97);}
     <div style="flex:1;overflow-y:auto;padding:0;" id="mp-scroll">
       <div id="mp-content" style="max-width:880px;margin:0 auto;padding:20px 24px 100px;"></div>
     </div>
+  </div>
+
+  <!-- TRADING BOT -->
+  <div id="btt" style="display:none;flex-direction:column;flex:1;min-height:0;background:var(--bg);">
+    <div style="flex:1;overflow-y:auto;" id="bot-scroll"><div class="bot-wrap" id="bot-content"></div></div>
   </div>
 
   <!-- PROFILE -->
@@ -1323,12 +1427,57 @@ const COLS=["#6366f1","#10b981","#f59e0b","#ef4444","#8b5cf6","#0ea5e9","#ec4899
 const LL=["Searching live markets...","Fetching prices...","Scanning news...","Running analysis...","Almost done..."];
 
 // ── STORAGE ──
-const APP_VERSION='1.16.0';
+const APP_VERSION='1.17.0';
 const LS={
   get:k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},
   set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}},
   del:k=>localStorage.removeItem(k)
 };
+
+// ── FIREBASE AUTH ──
+// Since v1.17 every database call carries the signed-in user's Firebase ID token, and the
+// database rules only let a verified email read or write its own data (see firestore.rules).
+function fbAuth(){
+  if(typeof firebase==='undefined'||!firebase.auth)return null;
+  try{if(!firebase.apps||!firebase.apps.length)firebase.initializeApp({apiKey:APP_FB_KEY,authDomain:`${APP_FB_PID}.firebaseapp.com`,projectId:APP_FB_PID});}catch(e){/* already initialised */}
+  try{return firebase.auth();}catch(e){return null;}
+}
+let _fbAuthReady=null;
+// Resolves with the restored Firebase user (or null) once Firebase has checked its saved session.
+function fbAuthReady(){
+  if(_fbAuthReady)return _fbAuthReady;
+  const a=fbAuth();
+  _fbAuthReady=!a?Promise.resolve(null):new Promise(res=>{
+    let done=false;const fin=u=>{if(!done){done=true;res(u||null);}};
+    const un=a.onAuthStateChanged(u=>{fin(u);if(typeof un==='function')un();});
+    setTimeout(()=>fin(a.currentUser),6000);
+  });
+  return _fbAuthReady;
+}
+async function fbIdToken(force){
+  const u=fbAuth()?.currentUser;
+  if(!u)return null;
+  try{return await u.getIdToken(!!force);}catch(e){return null;}
+}
+async function fbHeaders(extra){
+  const h={...(extra||{})};
+  if(FB_PID===APP_FB_PID){const tk=await fbIdToken();if(tk)h.Authorization='Bearer '+tk;}
+  return h;
+}
+// Claim this account's data key for the signed-in email, once. The rules give the key's data
+// only to the verified email that claimed it, so a look-alike address can never share it.
+async function claimOwner(key,email){
+  if(LS.get('st_owner_ok')===key)return;
+  const body=JSON.stringify({fields:{email:{stringValue:email},createdAt:{integerValue:String(Date.now())}}});
+  const r=await fetch(fbUrl(`stockr_owners/${key}`)+'&currentDocument.exists=false',{method:'PATCH',headers:await fbHeaders({'Content-Type':'application/json'}),body});
+  if(!r.ok){
+    const g=await fetch(fbUrl(`stockr_owners/${key}`),{headers:await fbHeaders()});
+    const d=g.ok?await g.json():null;
+    if(!d){const e=await r.json().catch(()=>({}));throw new Error('Secure sync setup failed: '+(e.error?.message||('HTTP '+r.status)));}
+    if((d.fields?.email?.stringValue||'').toLowerCase()!==email)throw new Error('This account belongs to a different email address. Sign in with the email you used before.');
+  }
+  LS.set('st_owner_ok',key);
+}
 
 // ── FIREBASE REST ──
 function fbUrl(path){return `https://firestore.googleapis.com/v1/projects/${FB_PID}/databases/(default)/documents/${path}?key=${FB_KEY}`;}
@@ -1338,7 +1487,7 @@ function userPath(key){
 }
 
 async function fbRead(path){
-  const r=await fetch(fbUrl(path));
+  const r=await fetch(fbUrl(path),{headers:await fbHeaders()});
   if(r.status===404)return null;
   if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'Read error '+r.status);}
   const doc=await r.json();
@@ -1347,7 +1496,7 @@ async function fbRead(path){
 }
 
 async function fbWrite(path,data){
-  const r=await fetch(fbUrl(path),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(data)}}})});
+  const r=await fetch(fbUrl(path),{method:'PATCH',headers:await fbHeaders({'Content-Type':'application/json'}),body:JSON.stringify({fields:{d:{stringValue:JSON.stringify(data)}}})});
   if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'Write error '+r.status);}
 }
 
@@ -1360,7 +1509,7 @@ async function sha256(str){
 function emailToKey(email){return email.toLowerCase().replace(/[^a-z0-9]/g,'_');}
 
 async function fbList(colPath){
-  const r=await fetch(fbUrl(colPath));
+  const r=await fetch(fbUrl(colPath),{headers:await fbHeaders()});
   if(!r.ok)return[];
   const d=await r.json();
   return(d.documents||[]).map(doc=>{
@@ -1371,7 +1520,7 @@ async function fbList(colPath){
 }
 
 async function fbDelete(path){
-  await fetch(fbUrl(path),{method:'DELETE'}).catch(e=>console.warn('FB:',e?.message||e));
+  await fetch(fbUrl(path),{method:'DELETE',headers:await fbHeaders()}).catch(e=>console.warn('FB:',e?.message||e));
 }
 
 // ── SYNC PILL ──
@@ -1945,6 +2094,7 @@ async function startApp(){
       await pullFromFirebase();
       startAutoSync();
     }catch(e){console.warn('Initial pull failed:',e.message);}
+    setTimeout(resyncPush,4000);
   } else if(!IS_GUEST){
     if(fbcfg?.pid&&fbcfg?.key){
       FB_PID=fbcfg.pid;FB_KEY=fbcfg.key;
@@ -2000,7 +2150,7 @@ async function startApp(){
   renderPortSwitcher();renderSB();renderMSGS();
   // Deep-link: open a specific tab if launched from a PWA shortcut (?tab=mp etc.)
   const _urlTab=new URLSearchParams(location.search).get('tab');
-  const _validTabs=['c','p','w','rp','dt','mp','pr'];
+  const _validTabs=['c','p','w','rp','dt','mp','pr','bt'];
   ST(_validTabs.includes(_urlTab)?_urlTab:'p'); // default to Portfolioio tab — also sets bottom nav active state
   setTimeout(checkOnboarding, 800);
 
@@ -2842,22 +2992,28 @@ function importBackup(inp){
 // ── PUSH NOTIFICATIONS (real web push via the site Worker cron) ──
 const VAPID_PUBLIC='BBNxXzgIrc3nd5X76uEz8AfLd6k_kdjh1y6YV3oX-hPJ_22MKyZdhwIyjRLOvqSJudU05gk1oF9ImKEWo5iAFQk';
 function _b64uToU8(s){const p=s.replace(/-/g,'+').replace(/_/g,'/');const b=atob(p+'='.repeat((4-p.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+// Each signed-in user keeps their devices' push subscriptions in their own document
+// (stockr_push_subs/<key>), which only they and the site Worker can read.
+function pushDocPath(){return USER_ID&&!IS_GUEST?`stockr_push_subs/${USER_ID}`:null;}
+async function savePushSub(sub,remove){
+  const path=pushDocPath();if(!path)throw new Error('Sign in to use push alerts.');
+  const doc=(await fbRead(path).catch(()=>null))||{subs:[]};
+  const j=sub.toJSON();
+  doc.subs=(doc.subs||[]).filter(s=>s.endpoint!==j.endpoint);
+  if(!remove)doc.subs.push({endpoint:j.endpoint,keys:j.keys});
+  doc.email=USER_EMAIL;doc.moveAlerts=LS.get('st_move_alerts')!==false;
+  doc.botAlerts=LS.get('st_bot_alerts')!==false;doc.updatedAt=Date.now();
+  await fbWrite(path,doc);
+}
 async function enablePush(){
   try{
+    if(!pushDocPath()){toastWarning('Sign in to turn on push alerts.');return;}
     if(!('serviceWorker' in navigator)||!('PushManager' in window)){toastError('Push not supported on this device/browser.');return;}
     const perm=await Notification.requestPermission();
     if(perm!=='granted'){toastWarning('Notifications were not allowed.');return;}
     const reg=await navigator.serviceWorker.ready;
     const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:_b64uToU8(VAPID_PUBLIC)});
-    // Save to a fixed registry doc the Worker cron reads (read-modify-write merge)
-    const registry=(await fbRead('stockr_push/registry').catch(()=>null))||{users:{}};
-    const uid=USER_ID||'guest';
-    const u=registry.users[uid]||{subs:[],email:USER_EMAIL};
-    const j=sub.toJSON();
-    if(!u.subs.some(s=>s.endpoint===j.endpoint))u.subs.push(j);
-    u.email=USER_EMAIL;u.moveAlerts=LS.get('st_move_alerts')!==false;
-    registry.users[uid]=u;
-    await fbWrite('stockr_push/registry',registry);
+    await savePushSub(sub,false);
     LS.set('st_push_on',true);
     toastSuccess('🔔 Push enabled on this device! Alerts + big moves (±5%/±10%) will notify you.');
     renderProfile();
@@ -2868,25 +3024,39 @@ async function disablePush(){
     const reg=await navigator.serviceWorker.ready;
     const sub=await reg.pushManager.getSubscription();
     if(sub){
-      const registry=(await fbRead('stockr_push/registry').catch(()=>null));
-      if(registry?.users?.[USER_ID||'guest']){
-        registry.users[USER_ID||'guest'].subs=(registry.users[USER_ID||'guest'].subs||[]).filter(s=>s.endpoint!==sub.endpoint);
-        await fbWrite('stockr_push/registry',registry);
-      }
+      await savePushSub(sub,true).catch(()=>{});
       await sub.unsubscribe();
     }
     LS.set('st_push_on',false);
     toastSuccess('Push disabled on this device.');renderProfile();
   }catch(e){toastError('Failed: '+e.message);}
 }
+function _savePushPref(field,on){
+  const path=pushDocPath();if(!path)return;
+  fbRead(path).then(d=>{if(d){d[field]=on;d.updatedAt=Date.now();return fbWrite(path,d);}}).catch(()=>{});
+}
 function toggleMoveAlerts(on){
   LS.set('st_move_alerts',on);
-  // sync preference into the registry so the Worker respects it
-  fbRead('stockr_push/registry').then(reg=>{
-    if(reg?.users?.[USER_ID||'guest']){reg.users[USER_ID||'guest'].moveAlerts=on;return fbWrite('stockr_push/registry',reg);}
-  }).catch(()=>{});
+  _savePushPref('moveAlerts',on); // the Worker reads this preference
   toastSuccess(on?'±5% / ±10% move alerts ON':'Move alerts OFF');
   renderProfile();
+}
+function toggleBotAlerts(on){
+  LS.set('st_bot_alerts',on);
+  _savePushPref('botAlerts',on);
+  toastSuccess(on?'Trading bot alerts ON':'Trading bot alerts OFF');
+  renderProfile();
+}
+// Keep this device's subscription filed under the signed-in user (also moves pre-v1.17
+// subscriptions out of the old shared registry).
+async function resyncPush(){
+  try{
+    if(!LS.get('st_push_on')||!pushDocPath()||!FB_ACTIVE||!('serviceWorker' in navigator))return;
+    if(!('Notification' in window)||Notification.permission!=='granted')return;
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription();
+    if(sub)await savePushSub(sub,false);
+  }catch(e){console.warn('push resync:',e.message);}
 }
 
 // Pin the WebAuthn relying-party ID to the apex domain, so credentials work on both
@@ -2925,11 +3095,7 @@ async function loginWithBiometric(){
       challenge,rpId:saved.rpId||bioRpId(),allowCredentials:[{id:credIdArr,type:'public-key'}],
       userVerification:'required',timeout:60000
     }});
-    if(assertion){
-      USER_ID=saved.uid;USER_EMAIL=saved.email;IS_GUEST=false;FB_ACTIVE=true;
-      LS.set('st_auth',{uid:saved.uid,email:saved.email,ts:Date.now()});
-      await startApp();return true;
-    }
+    if(assertion)return await resumeSession({uid:saved.uid,email:saved.email});
   }catch(e){
     _bioAssertFailed=true;
     if(e.name==='NotAllowedError')toastWarning('Biometric sign-in was cancelled or not accepted on this device. Use "Sign in with password" below.');
@@ -2937,6 +3103,46 @@ async function loginWithBiometric(){
     console.warn('Biometric:',e.name,e.message);
   }
   return false;
+}
+
+// Re-enter a saved session. The database needs a real Firebase sign-in since v1.17, so a
+// session without one asks for the password once (data on this device stays).
+async function resumeSession(saved){
+  const email=String(saved?.email||'').toLowerCase();
+  const a=fbAuth();
+  if(!a){ // Firebase didn't load (offline): open with this device's data only
+    USER_ID=emailToKey(email);USER_EMAIL=email;IS_GUEST=false;FB_ACTIVE=false;
+    await startApp();return true;
+  }
+  const u=await fbAuthReady();
+  if(u&&u.emailVerified&&(u.email||'').toLowerCase()===email){
+    FB_PID=APP_FB_PID;FB_KEY=APP_FB_KEY;
+    try{await claimOwner(emailToKey(email),email);}catch(e){console.warn('owner:',e.message);}
+    USER_ID=emailToKey(email);USER_EMAIL=email;IS_GUEST=false;FB_ACTIVE=true;
+    LS.set('st_auth',{uid:USER_ID,email,ts:Date.now(),provider:LS.get('st_auth')?.provider});
+    await startApp();return true;
+  }
+  if(u&&(u.email||'').toLowerCase()===email&&!u.emailVerified){showVerifyGate(u);return false;}
+  showSignInAgain(email);return false;
+}
+
+function showSignInAgain(email){
+  document.getElementById('app').style.display='none';
+  document.getElementById('auth-screen').style.display='flex';
+  const sc=document.querySelector('#auth-screen .sc');
+  document.getElementById('bio-gate')?.remove();
+  if(sc)[...sc.children].forEach((el,ix)=>{if(ix===0)return;if(el.dataset._pd!==undefined){el.style.display=el.dataset._pd;delete el.dataset._pd;}});
+  showAuthMode('login');
+  const em=document.getElementById('auth-email');if(em)em.value=email||'';
+  const pw=document.getElementById('auth-pass');if(pw)setTimeout(()=>pw.focus(),50);
+  showErr('auth-err','');
+  let note=document.getElementById('secure-note');
+  if(!note&&em){
+    note=document.createElement('div');note.id='secure-note';
+    note.style.cssText='background:var(--pl);color:var(--t2);border-radius:12px;padding:11px 13px;font-size:12px;line-height:1.55;margin-bottom:14px;';
+    note.textContent='Elaks Insights now signs you in securely. Enter your password once more. Your data is safe.';
+    em.parentNode.insertBefore(note,em.previousElementSibling);
+  }
 }
 
 function removeBiometric(){
@@ -5983,16 +6189,16 @@ function closeMoreMenu(){
 }
 
 function ST(t){
-  ['c','p','w','rp','dt','mp','pr'].forEach(x=>{
+  ['c','p','w','rp','dt','mp','pr','bt'].forEach(x=>{
     const el=document.getElementById(x==='c'?'ct':x==='pr'?'prt':x==='rp'?'rpt':x==='dt'?'dtt':x==='mp'?'mpt':x+'t');
     if(el)el.style.display=x===t?'flex':'none';
     const tb=document.getElementById('tb'+x);if(tb)tb.className='tb'+(x===t?' on':'');
   });
-  const navMap={c:'bnic',p:'bnip',w:'bniw',rp:'bnirp',dt:'bnidt',mp:'bnimp',pr:'bnipr'};
+  const navMap={c:'bnic',p:'bnip',w:'bniw',rp:'bnirp',dt:'bnidt',mp:'bnimp',pr:'bnipr',bt:'bnibt'};
   Object.values(navMap).forEach(id=>{const el=document.getElementById(id);if(el)el.classList.remove('on');});
   const moreBtn=document.getElementById('bnimore');if(moreBtn)moreBtn.classList.remove('on');
-  // Reports, Daily Prep, Profile live under the "More" button on mobile
-  if(['rp','mp','pr'].includes(t)){if(moreBtn)moreBtn.classList.add('on');}
+  // Reports, Daily Prep, Trading bot, Profile live under the "More" button on mobile
+  if(['rp','mp','pr','bt'].includes(t)){if(moreBtn)moreBtn.classList.add('on');}
   else{const activeNav=document.getElementById(navMap[t]);if(activeNav)activeNav.classList.add('on');}
   if(t!=='p'){const b=document.getElementById('mob-analyze-bar');if(b)b.classList.remove('visible');}
   if(t==='p'){const b=document.getElementById('mob-analyze-bar');if(b)b.classList.add('visible');}
@@ -6010,6 +6216,8 @@ function ST(t){
   if(t!=='dt'){const dhb=document.getElementById('dt-mob-hist-btn');if(dhb)dhb.remove();}
   if(t==='dt'){document.getElementById('dtt').style.display='flex';renderDailyTab();}
   if(t==='mp'){document.getElementById('mpt').style.display='flex';renderMarketPrep();}
+  if(t==='bt'){document.getElementById('btt').style.display='flex';openBotTab();}
+  else stopBotRefresh();
 }
 
 // ══════════════════════════════════════════════════
@@ -6046,43 +6254,107 @@ function showAuthMode(mode){
 let AUTH_MODE='login';
 function authSubmit(){if(AUTH_MODE==='register')authRegister();else authLogin();}
 
+// Every sign-in ends here: a verified Firebase user gets its data key, then the app opens.
+async function finishSignIn(user,provider){
+  const email=(user?.email||'').trim().toLowerCase();
+  if(!email)throw new Error('This sign-in has no email address.');
+  if(!user.emailVerified){showVerifyGate(user);return false;}
+  await user.getIdToken(true); // fresh token that says the email is verified
+  FB_PID=APP_FB_PID;FB_KEY=APP_FB_KEY;
+  const key=emailToKey(email);
+  await claimOwner(key,email);
+  // A different account than last time on this device → wipe local data so nothing leaks across.
+  const prev=LS.get('st_auth');
+  if(!prev||String(prev.email||'').toLowerCase()!==email)clearAllLocalData();
+  USER_ID=key;USER_EMAIL=email;IS_GUEST=false;FB_ACTIVE=true;
+  LS.set('st_auth',{uid:key,email,ts:Date.now(),provider});
+  LS.set('st_owner_ok',key);
+  await startApp();
+  return true;
+}
+
+function friendlyAuthError(e){
+  const c=e?.code||'';
+  if(c==='auth/invalid-credential'||c==='auth/invalid-login-credentials'||c==='auth/wrong-password'||c==='auth/user-not-found')
+    return t('auth_err_wrongpass')+' Made your account before December 2026? Tap "Create Account" once with the same email: your data stays.';
+  if(c==='auth/too-many-requests')return 'Too many tries. Wait a few minutes, then try again.';
+  if(c==='auth/network-request-failed')return 'No connection. Check your internet and try again.';
+  if(c==='auth/email-already-in-use')return 'This email already has a sign-in. Use "Sign In", or "Forgot password?" to set a new one.';
+  if(c==='auth/weak-password')return t('auth_err_pass');
+  if(c==='auth/invalid-email')return t('auth_err_email');
+  if(c==='auth/operation-not-allowed')return 'Email sign-in is switched off in Firebase (Authentication → Sign-in method).';
+  return e?.message||'Sign-in failed.';
+}
+
+// Accounts made before v1.17 kept a password hash in the database. While the old open rules
+// are still in place, the first sign-in moves such an account to a real Firebase login.
+async function migrateOldPasswordAccount(email,pass){
+  let old=null;
+  try{
+    const r=await fetch(fbUrl(`stockr_accounts/${emailToKey(email)}`));
+    if(r.ok){const d=await r.json();old=JSON.parse(d.fields?.d?.stringValue||'null');}
+  }catch(e){old=null;}
+  if(!old?.passwordHash||!old?.salt)return null;
+  if(await sha256(pass+old.salt)!==old.passwordHash)return null;
+  return (await fbAuth().createUserWithEmailAndPassword(email,pass)).user;
+}
+
+// "Confirm your email" step for new email/password logins.
+function showVerifyGate(user){
+  const sc=document.querySelector('#auth-screen .sc');
+  document.getElementById('app').style.display='none';
+  document.getElementById('auth-screen').style.display='flex';
+  if(!sc)return;
+  document.getElementById('bio-gate')?.remove();
+  document.getElementById('verify-gate')?.remove();
+  [...sc.children].forEach((el,ix)=>{if(ix===0)return;if(el.dataset._vd===undefined)el.dataset._vd=el.style.display;el.style.display='none';});
+  const gate=document.createElement('div');
+  gate.id='verify-gate';gate.style.cssText='text-align:center;';
+  const email=(user.email||'').toLowerCase();
+  gate.innerHTML=`<div style="font-size:42px;margin-bottom:10px;">📧</div>
+    <div style="font-size:16px;font-weight:800;color:var(--t);margin-bottom:6px;">Confirm your email</div>
+    <div style="font-size:13px;color:var(--t3);line-height:1.6;margin-bottom:18px;">We sent a link to <strong style="color:var(--t);"></strong>. Open it, then come back and tap Continue.</div>
+    <div class="err" id="verify-err"></div>
+    <button class="btn pri" id="verify-continue">Continue</button>
+    <button id="verify-resend" style="width:100%;background:none;border:1px solid var(--b2);border-radius:12px;color:var(--t2);padding:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:10px;">Send the link again</button>
+    <button id="verify-other" style="width:100%;background:none;border:none;color:var(--t3);padding:12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px;">Use a different account</button>`;
+  gate.querySelector('strong').textContent=email;
+  sc.appendChild(gate);
+  const send=async()=>{try{await user.sendEmailVerification();return true;}catch(e){showErr('verify-err',friendlyAuthError(e));return false;}};
+  if(!user._verifySent){user._verifySent=true;send();}
+  const cont=gate.querySelector('#verify-continue');
+  cont.onclick=async()=>{
+    cont.disabled=true;cont.textContent='Checking…';showErr('verify-err','');
+    try{
+      await user.reload();
+      const u=fbAuth().currentUser;
+      if(!u?.emailVerified){showErr('verify-err','Not confirmed yet. Open the link in the email first (check spam too).');return;}
+      // keep this screen until the app has opened, so an error (e.g. a key owned by another email) shows here
+      if(await finishSignIn(u,'password')===false)return;
+      gate.remove();
+      [...sc.children].forEach(el=>{if(el.dataset._vd!==undefined){el.style.display=el.dataset._vd;delete el.dataset._vd;}});
+    }catch(e){showErr('verify-err',friendlyAuthError(e));}
+    finally{cont.disabled=false;cont.textContent='Continue';}
+  };
+  gate.querySelector('#verify-resend').onclick=async()=>{if(await send())toastSuccess('Link sent again to '+email);};
+  gate.querySelector('#verify-other').onclick=async()=>{try{await fbAuth()?.signOut();}catch(e){}LS.del('st_auth');location.reload();};
+}
+
 async function googleSignIn(){
   const btn=document.getElementById('google-signin-btn');
-  // Lazy-init Firebase Auth (SDK loaded in <head>)
-  if(typeof firebase==='undefined'||!firebase.auth){
-    showErr('auth-err','Google sign-in is loading — please try again in a moment.');
-    return;
-  }
-  try{
-    if(!firebase.apps||!firebase.apps.length){
-      firebase.initializeApp({apiKey:APP_FB_KEY,authDomain:`${APP_FB_PID}.firebaseapp.com`,projectId:APP_FB_PID});
-    }
-  }catch(e){/* already initialized */}
+  const a=fbAuth();
+  if(!a){showErr('auth-err','Google sign-in is loading — please try again in a moment.');return;}
   if(btn){btn.disabled=true;btn.style.opacity='0.6';}
   showErr('auth-err','');
   try{
-    const provider=new firebase.auth.GoogleAuthProvider();
-    const result=await firebase.auth().signInWithPopup(provider);
-    const gEmail=(result.user?.email||'').trim().toLowerCase();
-    if(!gEmail)throw new Error('Could not read your Google email.');
-    const key=emailToKey(gEmail);
-    // Map into existing account structure: same email = same account & data.
-    // Ensure an account record exists (create a lightweight one for new Google users).
-    let userData=null;
-    try{userData=await fbRead(`stockr_accounts/${key}`);}catch(e){userData=null;}
-    if(!userData){
-      // New Google user — create an account record (no password; Google-managed)
-      await fbWrite(`stockr_accounts/${key}`,{email:gEmail,provider:'google',createdAt:Date.now()});
-    }
-    clearAllLocalData(); // prevent previous user's local data leaking into this Google account
-    USER_ID=key;USER_EMAIL=gEmail;IS_GUEST=false;FB_ACTIVE=true;
-    LS.set('st_auth',{uid:key,email:gEmail,ts:Date.now(),provider:'google'});
-    await startApp();
+    const result=await a.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    await finishSignIn(result.user,'google');
   }catch(e){
     const msg=(e&&e.code==='auth/popup-closed-by-user')?'Sign-in cancelled.':
               (e&&e.code==='auth/unauthorized-domain')?'This domain isn\'t authorized in Firebase yet.':
-              (e&&e.message)||'Google sign-in failed.';
+              friendlyAuthError(e);
     showErr('auth-err',msg);
+  }finally{
     if(btn){btn.disabled=false;btn.style.opacity='1';}
   }
 }
@@ -6094,15 +6366,18 @@ async function authLogin(){
   if(!email||!pass){showErr('auth-err',t('auth_err_empty'));return;}
   const btn=document.getElementById('auth-submit-btn');btn.disabled=true;btn.textContent=t('auth_signing');
   try{
-    const key=emailToKey(email);
-    const userData=await fbRead(`stockr_accounts/${key}`);
-    if(!userData){throw new Error(t('auth_err_nouser'));}
-    const hash=await sha256(pass+userData.salt);
-    if(hash!==userData.passwordHash){throw new Error(t('auth_err_wrongpass'));}
-    clearAllLocalData(); // prevent any previous user's local data from leaking into this account
-    USER_ID=key;USER_EMAIL=email;IS_GUEST=false;FB_ACTIVE=true;
-    LS.set('st_auth',{uid:key,email,ts:Date.now()});
-    await startApp();
+    const a=fbAuth();
+    if(!a)throw new Error('Sign-in is still loading. Check your connection and try again.');
+    let user=null;
+    try{user=(await a.signInWithEmailAndPassword(email,pass)).user;}
+    catch(e){
+      const c=e?.code||'';
+      if(!['auth/invalid-credential','auth/invalid-login-credentials','auth/user-not-found','auth/wrong-password'].includes(c))throw e;
+      user=await migrateOldPasswordAccount(email,pass);
+      if(!user)throw e;
+    }
+    const opened=await finishSignIn(user,'password');
+    if(!opened){btn.disabled=false;btn.textContent=t('auth_signin');return;}
     // WebAuthn credentials are per-device — offer enrollment on THIS device if none exists here
     setTimeout(async()=>{try{
       if((!LS.get('st_biometric')||_bioAssertFailed)&&window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()){
@@ -6110,7 +6385,7 @@ async function authLogin(){
         if(await showConfirmModal({title:'Fingerprint / face unlock',sub:q,confirmLabel:'Enable'})){_bioAssertFailed=false;registerBiometric();}
       }
     }catch(e){}},1200);
-  }catch(e){showErr('auth-err',e.message);btn.disabled=false;btn.textContent=t('auth_signin');}
+  }catch(e){showErr('auth-err',friendlyAuthError(e));btn.disabled=false;btn.textContent=t('auth_signin');}
 }
 
 async function authRegister(){
@@ -6125,56 +6400,26 @@ async function authRegister(){
   if(confirm!==null&&confirm!==pass){showErr('auth-err','Passwords do not match.');return;}
   const btn=document.getElementById('auth-submit-btn');btn.disabled=true;btn.textContent=t('auth_creating');
   try{
-    const key=emailToKey(email);
-    const existing=await fbRead(`stockr_accounts/${key}`);
-    if(existing){throw new Error(t('auth_err_exists'));}
-    const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
-    const passwordHash=await sha256(pass+salt);
-    await fbWrite(`stockr_accounts/${key}`,{email,passwordHash,salt,createdAt:Date.now()});
-    clearAllLocalData(); // wipe any previous user's local data so the new account starts clean
-    USER_ID=key;USER_EMAIL=email;IS_GUEST=false;FB_ACTIVE=true;
-    LS.set('st_auth',{uid:key,email,ts:Date.now()});
-    await startApp();
-  }catch(e){showErr('auth-err',e.message);btn.disabled=false;btn.textContent=t('auth_register');}
+    const a=fbAuth();
+    if(!a)throw new Error('Sign-in is still loading. Check your connection and try again.');
+    const cred=await a.createUserWithEmailAndPassword(email,pass);
+    await finishSignIn(cred.user,'password'); // shows "Confirm your email" first
+    btn.disabled=false;btn.textContent=t('auth_register');
+  }catch(e){showErr('auth-err',friendlyAuthError(e));btn.disabled=false;btn.textContent=t('auth_register');}
 }
 
+// Real reset: Firebase emails a link. (Before v1.17 anyone could set anyone's password here.)
 async function authResetPassword(emailOverride){
-  // If called from login screen without override, show inline reset UI
-  if(!emailOverride){
-    const email=(document.getElementById('auth-email')?.value||'').trim().toLowerCase();
-    if(!email){showErr('auth-err','Enter your email address above first.');return;}
-    const newPass=await showInputModal({title:'🔑 Set a new password',sub:`For ${email} — at least 6 characters.`,type:'password',placeholder:'New password',confirmLabel:'Set password'});
-    if(!newPass){return;}
-    if(newPass.length<6){showErr('auth-err','Password must be at least 6 characters.');return;}
-    emailOverride=email;
-    // Override the prompt result back in
-    const origPrompt=window.prompt;
-    window._resetPass=newPass;
-  }
-  const email=emailOverride||(document.getElementById('auth-email')?.value||'').trim().toLowerCase();
+  const email=(emailOverride||document.getElementById('auth-email')?.value||'').trim().toLowerCase();
   if(!email){showErr('auth-err','Enter your email address above first.');return;}
   try{
-    const key=emailToKey(email);
-    const userData=await fbRead(`stockr_accounts/${key}`);
-    if(!userData){
-      // Don't reveal if email exists — show same message either way
-      toastSuccess('If an account exists for '+email+', a reset code has been sent.');return;
-    }
-    // Generate a reset token valid for 1 hour
-    const token=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
-    const expiry=Date.now()+3600000;
-    await fbWrite(`stockr_accounts/${key}_reset`,{token,expiry});
-    // Since we can't send email without a backend, show the token to the user
-    const newPass=await showInputModal({title:'🔑 Set a new password',sub:`For ${email} — at least 6 characters.`,type:'password',placeholder:'New password',confirmLabel:'Set password'});
-    if(!newPass||newPass.length<6){toastError('Password must be at least 6 characters.');return;return;}
-    const salt=Math.random().toString(36).slice(2)+Date.now().toString(36);
-    const passwordHash=await sha256(newPass+salt);
-    await fbWrite(`stockr_accounts/${key}`,{...userData,passwordHash,salt,updatedAt:Date.now()});
-    toastSuccess('Password updated! Sign in with your new password.');
+    const a=fbAuth();
+    if(!a)throw new Error('Not connected. Try again in a moment.');
+    await a.sendPasswordResetEmail(email);
   }catch(e){
-    const msg=e.message||'Failed.';
-    if(emailOverride)toastError('Error: '+msg);else showErr('auth-err',msg);
+    if(e?.code!=='auth/user-not-found'){const m=friendlyAuthError(e);if(emailOverride)toastError(m);else showErr('auth-err',m);return;}
   }
+  toastSuccess('If '+email+' has a password sign-in, a reset link is on its way. Check your inbox.');
 }
 
 async function setAuthState(){} // no-op, kept for compatibility
@@ -6184,7 +6429,7 @@ function clearAllLocalData(){
   // (Device/UI prefs like dark mode, language, currency are intentionally NOT cleared.)
   ['st_ck','st_portfolios','st_watch','st_sessions','st_active_port','st_ticker_cache','st_auth',
    'st_alerts','st_daily','st_marketpreps','st_realized','st_reports','st_snapshots','st_user_tickers',
-   'st_t212','st_t212_secret','st_polygon','st_realized','st_div_cache','st_earn_cache','st_sector_cache'].forEach(k=>LS.del(k));
+   'st_t212','st_t212_secret','st_polygon','st_realized','st_div_cache','st_earn_cache','st_sector_cache','st_owner_ok','st_bot_cache'].forEach(k=>LS.del(k));
   CK='';FK=APP_FK;T212_KEY='';T212_SECRET='';POLYGON_KEY='';PORTFOLIOS=[];WATCH=[];sessions=[];curId=null;MSGS=[];PC={};ACTIVE_PORT_ID='';
   if(typeof dailyPredictions!=='undefined')dailyPredictions=[];
   if(typeof marketPreps!=='undefined')marketPreps=[];
@@ -6195,6 +6440,7 @@ function clearAllLocalData(){
 
 async function authLogout(){
   if(!await showConfirmModal({title:'Sign out?',sub:'Your cloud data stays safe — local data on this device is cleared.',confirmLabel:'Sign out'}))return;
+  try{await fbAuth()?.signOut();}catch(e){}
   clearAllLocalData();
   USER_ID='';USER_EMAIL='';IS_GUEST=false;
   FB_ACTIVE=false;FB_PID=APP_FB_PID;FB_KEY=APP_FB_KEY;
@@ -6216,6 +6462,303 @@ function guestMode(){
   IS_GUEST=true;USER_ID='';FB_ACTIVE=false;
   document.getElementById('auth-screen').style.display='none';
   startApp();
+}
+
+// ══════════════════════════════════════════════════
+// ── TRADING BOT TAB ───────────────────────────────
+// The T212 bot on the PC writes stockr_users/<you>/bot/status every minute and its messages
+// to .../bot/outbox. Commands go to .../bot/commands; the bot answers in status.acks.
+// From here you can pause/resume new buys and change settings (with the bot's PIN). The app
+// can't place, cancel or sell anything, and can't switch the bot to real money.
+let BOT_STATUS=null,BOT_OUTBOX=null,BOT_ERR='',BOT_TIMER=null,BOT_LOADED_AT=0,BOT_WAIT=null,BOT_LOADING=false;
+const BOT_SILENT_MS=15*60e3, BOT_LATE_MS=30*60e3; // same limits as the push Worker
+function botPath(doc){return `stockr_users/${USER_ID}/bot/${doc}`;}
+function botEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function botMoney(v,ccy,signed){
+  if(v==null||!isFinite(v))return '—';
+  const sym=ccy==='EUR'?'€':ccy==='GBP'?'£':'$';
+  const s=sym+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return v<0?'−'+s:(signed&&v>0?'+'+s:s);
+}
+function botPx(v){return v==null||!isFinite(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function botQty(v){return v==null?'—':String(+Number(v).toFixed(4));}
+function botR(v){if(v==null||!isFinite(v))return '—';return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'R';}
+function botPct(v){if(v==null||!isFinite(v))return '';return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+'%';}
+function botCls(v){return v>0?'bot-up':v<0?'bot-dn':'';}
+function botAgo(ms){
+  const s=Math.max(0,Math.round((Date.now()-ms)/1000));
+  if(s<60)return 'just now';const m=Math.round(s/60);if(m<60)return m+' min ago';
+  const h=Math.round(m/60);if(h<36)return h+' h ago';return Math.round(h/24)+' days ago';
+}
+function botClock(ms){return new Date(ms).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});}
+function botDay(ms){
+  const d=new Date(ms),t=new Date(),tm=new Date();tm.setDate(t.getDate()+1);
+  if(d.toDateString()===t.toDateString())return 'today';
+  if(d.toDateString()===tm.toDateString())return 'tomorrow';
+  return d.toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'});
+}
+function botWhen(ms){return botDay(ms)==='today'?botClock(ms):botDay(ms)+' '+botClock(ms);}
+function botDate(iso){if(!iso)return '';const d=new Date(String(iso).slice(0,10)+'T12:00:00');return isNaN(d)?botEsc(iso):d.toLocaleDateString([],{day:'numeric',month:'short'});}
+
+// The bot's state as the app sees it (the Worker uses the same rules for its alert).
+function botState(st){
+  if(!st)return{key:'none'};
+  const now=Date.now();
+  if(st.state==='running'){
+    const last=st.heartbeat||st.ts;
+    return now-last>BOT_SILENT_MS?{key:'offline',since:last}:{key:'running'};
+  }
+  if(st.next_start&&now-st.next_start>BOT_LATE_MS)return{key:'late',since:st.next_start};
+  return{key:'stopped',next:st.next_start,note:st.note||''};
+}
+
+async function loadBot(){
+  if(!USER_ID||IS_GUEST||!FB_ACTIVE){renderBotTab();return;}
+  if(BOT_LOADING)return;BOT_LOADING=true;
+  try{
+    const [st,ob]=await Promise.all([fbRead(botPath('status')),fbRead(botPath('outbox')).catch(()=>null)]);
+    BOT_STATUS=st;BOT_OUTBOX=ob;BOT_ERR='';BOT_LOADED_AT=Date.now();
+    if(st)LS.set('st_bot_cache',{st,ob,at:BOT_LOADED_AT});
+  }catch(e){BOT_ERR=e.message||'Could not load';}
+  finally{BOT_LOADING=false;}
+  botCheckAck();
+  if(document.getElementById('btt')?.style.display==='flex')renderBotTab();
+}
+function stopBotRefresh(){if(BOT_TIMER){clearInterval(BOT_TIMER);BOT_TIMER=null;}}
+function openBotTab(){
+  if(!BOT_STATUS){const c=LS.get('st_bot_cache');if(c?.st){BOT_STATUS=c.st;BOT_OUTBOX=c.ob;BOT_LOADED_AT=c.at;}}
+  renderBotTab();loadBot();
+  stopBotRefresh();
+  BOT_TIMER=setInterval(()=>{if(document.visibilityState==='visible')loadBot();},30000);
+}
+
+// ── commands ──
+async function botHmac(pin,msg){
+  const enc=new TextEncoder();
+  const k=await crypto.subtle.importKey('raw',enc.encode(pin),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+  const sig=await crypto.subtle.sign('HMAC',k,enc.encode(msg));
+  return[...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+// The PIN never leaves this device: the bot checks an HMAC signature made from it.
+async function botSend(type,args,pin){
+  const id=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+  const argsJson=JSON.stringify(args||{});
+  const proof=pin?await botHmac(pin,`${id}|${type}|${argsJson}`):'';
+  const doc=(await fbRead(botPath('commands')).catch(()=>null))||{items:[]};
+  const items=(doc.items||[]).filter(c=>Date.now()-(c.ts||0)<3600e3).slice(-19);
+  items.push({id,type,ts:Date.now(),args:argsJson,proof});
+  await fbWrite(botPath('commands'),{items});
+  BOT_WAIT={id,type,at:Date.now()};
+  renderBotTab();
+  let n=0;
+  const tick=setInterval(async()=>{
+    n++;await loadBot();
+    if(!BOT_WAIT||BOT_WAIT.id!==id){clearInterval(tick);return;}
+    if(n>=14){clearInterval(tick);BOT_WAIT=null;renderBotTab();
+      toastWarning('No answer from the bot yet. It picks commands up while it runs (weekdays from 13:30).');}
+  },5000);
+}
+function botCheckAck(){
+  const a=BOT_WAIT&&BOT_STATUS?.acks?.[BOT_WAIT.id];
+  if(!a)return;
+  BOT_WAIT=null;
+  (a.ok?toastSuccess:toastError)(a.msg);
+}
+async function botPause(){
+  if(!await showConfirmModal({title:'Pause new buys?',sub:'The bot stops opening new positions. Open positions and their stop orders at Trading 212 carry on as normal.',confirmLabel:'Pause new buys'}))return;
+  try{await botSend('pause_buys',{},'');}catch(e){toastError('Could not send: '+e.message);}
+}
+async function botResume(){
+  const pin=await showInputModal({title:'Resume new buys',sub:'Enter the bot PIN (DASHBOARD_PIN in the bot\'s .env file). It stays on this device.',type:'password',inputmode:'numeric',placeholder:'PIN',confirmLabel:'Resume'});
+  if(pin==null)return;
+  if(!/^\d{4,12}$/.test(String(pin).trim())){toastError('The PIN is 4 to 12 digits.');return;}
+  try{await botSend('resume_buys',{},String(pin).trim());}catch(e){toastError('Could not send: '+e.message);}
+}
+
+function botField(f,ccy){
+  const id='bsf-'+String(f.path).replace(/[^a-z0-9]/gi,'-');
+  const pend=f.value!==f.running?'<span class="bot-pend">from next start</span>':'';
+  if(f.type==='bool')return`<label class="bot-set-row" for="${id}"><span>${botEsc(f.label)}${pend}</span><input type="checkbox" id="${id}" data-path="${botEsc(f.path)}" ${f.value?'checked':''}></label>`;
+  const unit=f.unit==='%'?'%':f.unit==='ccy'?ccy:'';
+  return`<label class="bot-set-row" for="${id}"><span>${botEsc(f.label)}${pend}<small>${botEsc(f.min)}–${botEsc(f.max)}${unit?' '+botEsc(unit):''}</small></span>
+    <span class="bot-set-in"><input type="number" id="${id}" data-path="${botEsc(f.path)}" min="${botEsc(f.min)}" max="${botEsc(f.max)}" step="${botEsc(f.step||'any')}" value="${botEsc(f.value??'')}" inputmode="decimal"><em>${botEsc(unit)}</em></span></label>`;
+}
+function openBotSettings(){
+  const s=BOT_STATUS?.settings;
+  if(!s?.fields?.length){toastWarning('The bot hasn\'t sent its settings yet.');return;}
+  const ccy=BOT_STATUS.money?.currency||'USD';
+  const groups=[['risk','Risk'],['limits','Limits'],['buying','How it buys'],['strategies','Strategies']];
+  const m=_appModalShell();
+  m.innerHTML=`<div class="bot-set" role="dialog" aria-modal="true" aria-labelledby="bs-title">
+    <div class="bot-set-title" id="bs-title">Bot settings</div>
+    <div class="bot-set-sub">The same limits as the Settings page on the PC. Saved values apply when the bot next starts.</div>
+    <div class="bot-set-body">${groups.map(([g,label])=>{const fs=s.fields.filter(f=>f.group===g);return fs.length?`<div class="bot-set-g">${label}</div>`+fs.map(f=>botField(f,ccy)).join(''):'';}).join('')}</div>
+    <label class="bot-set-pin" for="bs-pin">Bot PIN<input id="bs-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></label>
+    ${s.pin_set?'':'<div class="bot-set-warn">The bot has no PIN yet. Add a line DASHBOARD_PIN= with 4 to 12 digits to its .env file on the PC.</div>'}
+    <div class="err" id="bs-err"></div>
+    <div class="bot-set-actions"><button class="bot-btn" id="bs-cancel">Cancel</button><button class="bot-btn primary" id="bs-save">Save</button></div>
+  </div>`;
+  const save=m.querySelector('#bs-save');
+  m.querySelector('#bs-cancel').onclick=_closeAppModal;
+  m.onclick=e=>{if(e.target===m)_closeAppModal();};
+  save.onclick=async()=>{
+    showErr('bs-err','');
+    const changes={};
+    for(const inp of m.querySelectorAll('[data-path]')){
+      const f=s.fields.find(x=>x.path===inp.dataset.path);if(!f)continue;
+      let v;
+      if(f.type==='bool')v=inp.checked;
+      else{
+        if(inp.value==='')continue;
+        v=Number(inp.value);
+        if(!isFinite(v)||v<f.min||v>f.max){showErr('bs-err',`${f.label}: between ${f.min} and ${f.max}.`);inp.focus();return;}
+        if(f.type==='int'){if(v!==Math.round(v)){showErr('bs-err',`${f.label}: a whole number.`);inp.focus();return;}}
+      }
+      if(v!==f.value)changes[f.path]=v;
+    }
+    if(!Object.keys(changes).length){showErr('bs-err','Nothing changed.');return;}
+    const val=p=>p in changes?changes[p]:(s.fields.find(f=>f.path===p)||{}).value;
+    const risk=+val('risk.risk_per_trade_pct'),daily=+val('risk.max_daily_loss_pct'),dd=+val('risk.max_drawdown_pct');
+    if(isFinite(risk)&&isFinite(daily)&&daily<risk){showErr('bs-err',`Daily loss limit (${daily}%) must be at least the risk per trade (${risk}%).`);return;}
+    if(isFinite(daily)&&isFinite(dd)&&dd<=daily){showErr('bs-err',`Drawdown halt (${dd}%) must be bigger than the daily loss limit (${daily}%).`);return;}
+    const pin=(m.querySelector('#bs-pin').value||'').trim();
+    if(!/^\d{4,12}$/.test(pin)){showErr('bs-err','Enter the bot PIN (4 to 12 digits).');m.querySelector('#bs-pin').focus();return;}
+    save.disabled=true;save.textContent='Sending…';
+    try{await botSend('settings',{changes},pin);_closeAppModal();}
+    catch(e){showErr('bs-err','Could not send: '+e.message);save.disabled=false;save.textContent='Save';}
+  };
+}
+
+// ── rendering ──
+function botEmpty(ic,title,text,extra){
+  return`<div class="bot-card bot-empty"><div class="ic">${ic}</div><h3>${title}</h3><p>${text}</p>${extra||''}</div>`;
+}
+function botSetupCard(){
+  const steps=`<ol class="bot-steps">
+    <li>In the Firebase console, open <b>Authentication → Users → Add user</b> and make a login just for the bot.</li>
+    <li>Add three lines to the bot's <code>.env</code> file on the PC:<br><code>ELAKS_OWNER_EMAIL=${botEsc(USER_EMAIL)}</code><br><code>ELAKS_BOT_EMAIL=</code>the bot's login<br><code>ELAKS_BOT_PASSWORD=</code>its password</li>
+    <li>Restart the bot. Its status shows up here within a minute.</li></ol>`;
+  return botEmpty('🤖','Connect your trading bot','Once it is connected, this tab shows the bot\'s plan, orders, positions and results, and you get its alerts as push notifications.',steps);
+}
+function botRuler(r){
+  if(r==null||!isFinite(r))return'';
+  const lo=-1,hi=2,pos=x=>(Math.min(hi,Math.max(lo,x))-lo)/(hi-lo)*100;
+  const e=pos(0),n=pos(r),a=Math.min(e,n),w=Math.abs(n-e);
+  return`<div class="bot-ruler" role="img" aria-label="${botR(r)}: stop is −1R, entry 0R"><i class="fill ${r>=0?'up':'dn'}" style="left:${a}%;width:${w}%"></i><i class="entry" style="left:${e}%"></i><i class="now" style="left:${n}%"></i></div>
+    <div class="bot-ruler-lbl"><span style="left:0">stop</span><span style="left:${e}%">entry</span><span style="left:100%">+2R</span></div>`;
+}
+
+function renderBotTab(){
+  const el=document.getElementById('bot-content');if(!el)return;
+  const head=`<div class="bot-head"><div class="bot-title">Trading bot</div><button class="bot-refresh" onclick="loadBot()" aria-label="Refresh">↻ Refresh</button></div>`;
+  if(!USER_ID||IS_GUEST||!FB_ACTIVE){el.innerHTML=head+botEmpty('🔐','Sign in to see your trading bot','The bot reports to your own account, so this tab needs you signed in with cloud sync on.');return;}
+  const st=BOT_STATUS;
+  if(!st){
+    el.innerHTML=head+(BOT_ERR?botEmpty('⚠️','Couldn\'t load the bot',botEsc(BOT_ERR)+'. Tap Refresh to try again.')
+      :!BOT_LOADED_AT?botEmpty('⟳','Loading…',''):botSetupCard());
+    return;
+  }
+  const ccy=st.money?.currency||'USD';
+  const m=st.money||{};
+  const s=botState(st);
+  let title,sub;
+  if(s.key==='running'){title='Running';sub=`Updated ${botAgo(st.ts)}${st.trading_day===false?' · no US market today':''}`;}
+  else if(s.key==='offline'){title='Offline';sub=`No sign of life since ${botWhen(s.since)} (${botAgo(s.since)}). The bot window may be closed or the PC asleep. Open positions keep their stop orders at Trading 212.`;}
+  else if(s.key==='late'){title='Didn\'t start';sub=`It should have started ${botWhen(s.since)}. Check that the PC is on and awake. Open positions keep their stop orders at Trading 212.`;}
+  else{title=s.note==='Day finished'?'Done for today':s.note==='Stopped on the PC'?'Stopped on the PC':'Stopped';
+       sub=s.next?`Starts again ${botDay(s.next)} at ${botClock(s.next)}`:'';}
+  const flags=[];
+  if(st.paused)flags.push(`<span class="bot-flag warn">New buys paused${st.paused.since?' since '+botWhen(Date.parse(st.paused.since)):''}</span>`);
+  if(st.halted)flags.push(`<span class="bot-flag bad">Halted: ${botEsc(st.halt_reason||'safety limit')}</span>`);
+  if(st.stop_file)flags.push('<span class="bot-flag bad">STOP file on the PC: no new trades</span>');
+  if(m.fetch_error)flags.push('<span class="bot-flag warn">Trading 212 didn\'t answer the last check</span>');
+  const today=(m.equity!=null&&m.start_equity)?m.equity-m.start_equity:null;
+  const todayPct=today!=null?today/m.start_equity*100:null;
+  let h=head;
+  h+=`<div class="bot-card bot-hero bot-${s.key}">
+    <div class="bot-hero-top"><span class="bot-dot" aria-hidden="true"></span>
+      <div style="min-width:0;flex:1;"><div class="bot-state">${title}</div><div class="bot-sub">${botEsc(sub)}</div></div>
+      <span class="bot-mode ${st.mode==='live'?'live':''}">${st.mode==='live'?'REAL MONEY':'DEMO'}</span></div>
+    ${flags.length?`<div class="bot-flags">${flags.join('')}</div>`:''}
+    <div class="bot-money">
+      <div><div class="bot-k">Bot money</div><div class="bot-v sval">${botMoney(m.equity,ccy)}</div></div>
+      <div><div class="bot-k">Today</div><div class="bot-v sval ${botCls(today)}">${botMoney(today,ccy,true)} <small>${botPct(todayPct)}</small></div></div>
+      <div><div class="bot-k">Lost if every stop hits</div><div class="bot-v sval">${botMoney(m.risk_at_stops,ccy)}</div></div>
+    </div></div>`;
+
+  // controls
+  const lastAck=Object.values(st.acks||{}).sort((a,b)=>b.ts-a.ts)[0];
+  h+=`<div class="bot-card"><div class="bot-actions">
+      ${st.paused?'<button class="bot-btn go" onclick="botResume()">Resume new buys</button>':'<button class="bot-btn pause" onclick="botPause()">Pause new buys</button>'}
+      <button class="bot-btn" id="bot-settings-btn" onclick="openBotSettings()">Settings</button></div>
+    <div class="bot-hint">${st.paused?'Resuming needs the bot PIN.':'Pausing stops new buys only. Open positions keep their stop orders, and the bot still sells by its rules.'}</div>
+    ${BOT_WAIT?`<div class="bot-ack wait">Sent. Waiting for the bot to pick it up…</div>`:lastAck&&Date.now()-lastAck.ts<6*3600e3?`<div class="bot-ack ${lastAck.ok?'ok':'err'}">${botEsc(lastAck.msg)} · ${botAgo(lastAck.ts)}</div>`:''}
+  </div>`;
+
+  // plan + schedule | positions + waiting orders
+  const p=st.plan||{};
+  const rg=p.regime||{};
+  const mood=rg.state==='risk_on'?'strong':rg.state==='risk_off'?'weak (no new buys)':rg.state?'mixed':'';
+  const size=rg.state==='risk_off'?'':rg.risk_mult>=1?' · full size':rg.risk_mult>0?' · half size':'';
+  const planDay=p.day?new Date(p.day+'T12:00:00').toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}):'';
+  const out=p.outcomes||{};
+  let plan=`<div class="bot-card">`;
+  plan+=mood?`<div class="bot-plan-head">Market: <b>${mood}</b>${size}${rg.spy_above_200===false?' · S&amp;P 500 below its 200-day average':''}</div>`:'';
+  if(p.accepted?.length){
+    plan+=p.accepted.map(a=>{
+      const o=out[a.symbol]||{};
+      const stopPct=a.entry_ref&&a.stop?(a.stop/a.entry_ref-1)*100:null;
+      const outcome=o.status==='sent'?(o.waiting?`Buy order waiting at ${botPx(o.limit)}`:`Buy order sent at ${botPx(o.limit)}`):o.status==='skipped'?`Skipped: ${botEsc(o.why||'')}`:'';
+      return`<div class="bot-item"><div class="bot-row"><div><span class="bot-sym">${botEsc(a.symbol)}</span><span class="bot-tag">${botEsc(a.setup||a.strategy||'')}</span></div>
+        <div class="bot-num sval">risk ${botMoney(a.risk_amount,ccy)}</div></div>
+        <div class="bot-meta">Buy ~${botPx(a.entry_ref)} · stop ${botPx(a.stop)} (${botPct(stopPct)}) · ${botQty(a.quantity)} sh${a.reason?'<br>'+botEsc(a.reason):''}${outcome?'<br>'+outcome:''}</div></div>`;
+    }).join('');
+  }else plan+=`<div class="bot-muted">${p.day?'No trade passed every filter. Doing nothing is a position.':'No plan yet today.'}</div>`;
+  if(st.schedule?.length)plan+=`<div class="bot-sched">${st.schedule.slice().sort((a,b)=>String(a.local).localeCompare(String(b.local))).map(x=>`<div class="bot-sched-row ${x.done?'done':''}"><b>${botEsc(x.local)}</b><span>${x.done?'✓ ':''}${botEsc(x.label)}</span></div>`).join('')}</div>`;
+  plan+='</div>';
+
+  let pos='<div class="bot-card">';
+  if(st.open?.length){
+    pos+=st.open.map(o=>`<div class="bot-item"><div class="bot-row"><div><span class="bot-sym">${botEsc(o.symbol)}</span><span class="bot-tag">${botEsc(o.setup||'')}</span></div>
+      <div class="bot-num sval ${botCls(o.pnl)}">${botMoney(o.pnl,ccy,true)} · ${botR(o.r_now)}</div></div>
+      ${botRuler(o.r_now)}
+      <div class="bot-meta">${botQty(o.qty)} sh · bought ${botPx(o.entry)} · now ${botPx(o.price)}${o.price_live===false?' (old price)':''} · stop ${botPx(o.stop)}${o.has_broker_stop?'':o.soft_stop?' (the bot watches this stop itself)':' <b class="bot-dn">(no stop order at Trading 212!)</b>'} · day ${botEsc((o.days_held||0)+1)}${o.max_hold_days?' of '+botEsc(o.max_hold_days):''}</div></div>`).join('');
+  }else pos+='<div class="bot-muted">No open positions.</div>';
+  if(st.pending?.length)pos+=`<div class="bot-sched">${st.pending.map(w=>`<div class="bot-sched-row"><span>⏳ Buy order waiting: <b style="width:auto">${botEsc(w.symbol)}</b> ${botQty(w.qty)} sh at ${botPx(w.price)}, stop ${botPx(w.stop)}</span></div>`).join('')}</div>`;
+  pos+='</div>';
+
+  h+=`<div class="bot-grid"><div><div class="bot-sec">Today's plan${planDay?' · '+planDay:''}</div>${plan}</div>
+      <div><div class="bot-sec">Open positions</div>${pos}</div></div>`;
+
+  // results
+  const stt=st.stats||{};
+  const g=st.graduation?.checks||{};
+  h+=`<div class="bot-sec">Results so far</div><div class="bot-card"><div class="bot-stats">
+      <div><div class="bot-k">Closed trades</div><div class="bot-v">${stt.n??0}</div></div>
+      <div><div class="bot-k">Win rate</div><div class="bot-v">${stt.win_rate!=null?Math.round(stt.win_rate*100)+'%':'—'}</div></div>
+      <div><div class="bot-k">Average per trade</div><div class="bot-v ${botCls(stt.expectancy_r)}">${botR(stt.expectancy_r)}</div></div>
+      <div><div class="bot-k">Total</div><div class="bot-v ${botCls(stt.total_r)}">${botR(stt.total_r)}</div></div></div>`;
+  if(Object.keys(g).length){
+    const row=(c,label,val,need)=>c?`<div class="bot-check ${c.ok?'ok':'no'}"><span class="ic">${c.ok?'✓':'○'}</span><span>${label}: ${val} (needs ${need})</span></div>`:'';
+    const pct=v=>v==null?'—':Number(v).toFixed(1)+'%';
+    h+=`<div class="bot-sched"><div class="bot-k" style="margin-bottom:4px;">Ready for real money? All three must pass on the demo account</div>
+      ${row(g.closed_trades,'Closed trades',g.closed_trades?.value??0,g.closed_trades?.target)}
+      ${row(g.expectancy_r,'Average per trade',botR(g.expectancy_r?.value),botR(g.expectancy_r?.target)+' or more')}
+      ${row(g.max_drawdown_pct,'Biggest drop',pct(g.max_drawdown_pct?.value),pct(g.max_drawdown_pct?.target)+' or less')}</div>`;
+  }
+  h+='</div>';
+
+  if(st.closed?.length){
+    h+=`<div class="bot-sec">Closed trades</div><div class="bot-card">${st.closed.slice(0,8).map(c=>`<div class="bot-item"><div class="bot-row"><div><span class="bot-sym">${botEsc(c.symbol)}</span><span class="bot-tag">${botEsc(c.reason||'')}</span></div>
+      <div class="bot-num sval ${botCls(c.pnl)}">${botMoney(c.pnl,ccy,true)} · ${botR(c.r)}</div></div>
+      <div class="bot-meta">${botDate(c.opened)} → ${botDate(c.closed)} · ${botPx(c.entry)} → ${botPx(c.exit)}</div></div>`).join('')}</div>`;
+  }
+
+  const msgs=(BOT_OUTBOX?.items||[]).slice(-12).reverse();
+  if(msgs.length){
+    h+=`<div class="bot-sec">Messages</div><div class="bot-card">${msgs.map(x=>`<div class="bot-item"><div class="bot-row"><div class="bot-msg-t">${botEsc(x.title)}</div><div class="bot-msg-when">${botWhen(x.ts||x.id)}</div></div>${x.body?`<div class="bot-msg-b">${botEsc(x.body)}</div>`:''}</div>`).join('')}</div>`;
+  }
+  el.innerHTML=h;
 }
 
 // ── PROFILE ──────────────────────────────────────
@@ -6372,6 +6915,9 @@ function renderProfile(){
     <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--t2);font-weight:600;cursor:pointer;">
       <input type="checkbox" ${LS.get('st_move_alerts')!==false?'checked':''} onchange="toggleMoveAlerts(this.checked)"> Big-move alerts (±5% and ±10%) for watchlist stocks
     </label>
+    <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--t2);font-weight:600;cursor:pointer;">
+      <input type="checkbox" ${LS.get('st_bot_alerts')!==false?'checked':''} onchange="toggleBotAlerts(this.checked)"> Trading bot alerts (plan, buys, sells, bot offline)
+    </label>
   </div>`;
   html+=`<div style="background:var(--card);border:1px solid var(--b);border-radius:var(--rad);padding:16px;margin-bottom:12px;box-shadow:var(--sh-sm);">
     <div style="font-size:14px;font-weight:800;color:var(--t);margin-bottom:4px;">💾 Backup & Restore</div>
@@ -6455,7 +7001,12 @@ function toggleSB(){document.getElementById('sb').classList.toggle('open');docum
 function closeSB(){document.getElementById('sb').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
 
 // ── BOOT ──
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data?.type!=='open'||document.getElementById('app')?.style.display==='none')return;
+  try{const tab=new URL(e.data.url||'/',location.href).searchParams.get('tab');if(tab==='bt')ST('bt');}catch(_){}
+});
 document.addEventListener('DOMContentLoaded',async()=>{
+  fbAuthReady(); // start restoring the Firebase session right away
   CLAUDE_MODEL=LS.get('st_model')||'claude-sonnet-4-6';
   // Migrate users off retired/removed model IDs to current equivalents
   const _modelMigrate={'claude-sonnet-4-5':'claude-sonnet-4-6','claude-opus-4-6':'claude-opus-4-8','claude-opus-4-5':'claude-opus-4-8'};
@@ -6509,8 +7060,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     return;
   }
   if(saved?.uid&&saved?.email){
-    USER_ID=saved.uid;USER_EMAIL=saved.email;IS_GUEST=false;FB_ACTIVE=true;
-    await startApp();
+    await resumeSession(saved);
     return;
   }
   // Show login screen
