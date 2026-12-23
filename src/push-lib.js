@@ -78,10 +78,10 @@ export function offlineMessage(off, now) {
   const ago = mins < 90 ? `${mins} min` : `${Math.round(mins / 60)} h`;
   if (off.kind === 'silent') {
     return { title: '🤖 Trading bot is offline', tag: 'elaks-bot-off', url: '/?tab=bt',
-      body: `No sign of life for ${ago}. The bot window may be closed or the PC asleep. Open positions keep their stop orders at Trading 212.` };
+      body: `No sign of life for ${ago}. The bot or its server may have stopped. Open positions keep their stop orders at Trading 212.` };
   }
   return { title: '🤖 Trading bot didn\'t start', tag: 'elaks-bot-off', url: '/?tab=bt',
-    body: `It should have started ${ago} ago. Check that the PC is on and awake. Open positions keep their stop orders at Trading 212.` };
+    body: `It should have started ${ago} ago. Its server may not have started. Open positions keep their stop orders at Trading 212.` };
 }
 
 // New bot messages since the last one pushed. The first time, only the last 30 minutes count,

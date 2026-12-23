@@ -751,6 +751,14 @@ button:active{transform:scale(0.97);}
 .bot-v{font-size:16px;font-weight:800;color:var(--t);margin-top:3px;font-variant-numeric:tabular-nums;}
 .bot-v small{font-size:11px;font-weight:700;}
 .bot-up{color:var(--g-ink)!important;}.bot-dn{color:var(--r-ink)!important;}
+.bot-split{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden;margin:2px 0 12px;}
+.bot-split i{min-width:3px;}
+.bot-split .fund,.bot-lg.fund{background:var(--p);}.bot-split .dips,.bot-lg.dips{background:#0e9aa7;}.bot-split .cash,.bot-lg.cash{background:var(--b2);}
+.bot-lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px;}
+.bot-part{display:grid;grid-template-columns:1fr auto 44px;gap:10px;align-items:baseline;font-size:12.5px;color:var(--t2);padding:4px 0;font-variant-numeric:tabular-nums;}
+.bot-part .sval,.bot-hint .sval{font-size:inherit;}.bot-part b{color:var(--t);font-weight:800;}.bot-part span:last-child{text-align:right;color:var(--t3);}
+.bot-race{margin-top:12px;padding-top:12px;border-top:1px solid var(--b);}
+.bot-race .bot-stats{grid-template-columns:repeat(3,1fr);margin-top:8px;}
 .bot-actions{display:flex;gap:8px;}
 .bot-btn{flex:1;min-height:44px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;border:1.5px solid var(--b2);background:var(--card);color:var(--t2);padding:10px 12px;}
 .bot-btn.pause{border-color:var(--a);color:var(--a-ink);background:var(--al);}
@@ -1427,7 +1435,7 @@ const COLS=["#6366f1","#10b981","#f59e0b","#ef4444","#8b5cf6","#0ea5e9","#ec4899
 const LL=["Searching live markets...","Fetching prices...","Scanning news...","Running analysis...","Almost done..."];
 
 // ── STORAGE ──
-const APP_VERSION='1.17.1';
+const APP_VERSION='1.18.0';
 const LS={
   get:k=>{try{return JSON.parse(localStorage.getItem(k));}catch{return null;}},
   set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch{}},
@@ -6591,7 +6599,7 @@ function openBotSettings(){
   const m=_appModalShell();
   m.innerHTML=`<div class="bot-set" role="dialog" aria-modal="true" aria-labelledby="bs-title">
     <div class="bot-set-title" id="bs-title">Bot settings</div>
-    <div class="bot-set-sub">The same limits as the Settings page on the PC. Saved values apply when the bot next starts.</div>
+    <div class="bot-set-sub">Saved values apply when the bot next starts.</div>
     <div class="bot-set-body">${groups.map(([g,label])=>{const fs=s.fields.filter(f=>f.group===g);return fs.length?`<div class="bot-set-g">${label}</div>`+fs.map(f=>botField(f,ccy)).join(''):'';}).join('')}</div>
     <label class="bot-set-pin" for="bs-pin">Bot PIN<input id="bs-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></label>
     ${s.pin_set?'':'<div class="bot-set-warn">The bot has no PIN yet. Add a line DASHBOARD_PIN= with 4 to 12 digits to its .env file on the PC.</div>'}
@@ -6648,6 +6656,26 @@ function botRuler(r){
     <div class="bot-ruler-lbl"><span style="left:0">stop</span><span style="left:${e}%">entry</span><span style="left:100%">+2R</span></div>`;
 }
 
+// Where the bot's money is: the S&P 500 fund (idle money), open dips, cash. Older bots don't send st.fund.
+function botSplitCard(st,ccy){
+  const f=st.fund,m=st.money||{},r=st.race;
+  if(!f||!(f.qty>0)||!(m.equity>0))return'';
+  const dips=Math.max(0,m.invested||0),cash=Math.max(0,m.equity-f.value-dips),tot=f.value+dips+cash;
+  const share=v=>Math.round(v/tot*100)+'%';
+  const parts=[['fund',`S&amp;P 500 fund (${botEsc(f.symbol)})`,f.value],['dips','Dips',dips],['cash','Cash',cash]];
+  const words=parts.map(p=>`${p[1].replace('&amp;','&').replace(/ \(.*/,'')} ${share(p[2])}`).join(', ');
+  const pt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v||0).toFixed(1)+'%';
+  return`<div class="bot-sec">Where the money is</div><div class="bot-card">
+    <div class="bot-split" role="img" aria-label="${botEsc(words)}">${parts.filter(p=>p[2]/tot>0.002).map(p=>`<i class="${p[0]}" style="flex:${p[2]/tot} 0 0"></i>`).join('')}</div>
+    ${parts.map(p=>`<div class="bot-part"><span><i class="bot-lg ${p[0]}"></i>${p[1]}</span><b class="sval">${botMoney(p[2],ccy)}</b><span>${share(p[2])}</span></div>`).join('')}
+    <div class="bot-hint">The fund has ${f.pnl<0?'lost':'made'} <span class="sval ${botCls(f.pnl)}">${botMoney(Math.abs(f.pnl),ccy)}</span> so far. It holds the money that no dip needs, has no stop, and moves with the S&amp;P 500.</div>
+    ${r?`<div class="bot-race"><div class="bot-k">Against the S&amp;P 500 since ${botDate(r.since)}</div><div class="bot-stats">
+      <div><div class="bot-k">Bot</div><div class="bot-v ${botCls(r.bot_pct)}">${pt(r.bot_pct)}</div></div>
+      <div><div class="bot-k">S&amp;P 500</div><div class="bot-v ${botCls(r.sp_pct)}">${pt(r.sp_pct)}</div></div>
+      <div><div class="bot-k">${r.ahead>=0?'Bot is ahead by':'Bot is behind by'}</div><div class="bot-v ${botCls(r.ahead)}">${Math.abs(r.ahead).toFixed(1)} <small>points</small></div></div></div></div>`:''}
+  </div>`;
+}
+
 function renderBotTab(){
   const el=document.getElementById('bot-content');if(!el)return;
   const head=`<div class="bot-head"><div class="bot-title">Trading bot</div><button class="bot-refresh" onclick="loadBot()" aria-label="Refresh">↻ Refresh</button></div>`;
@@ -6663,14 +6691,14 @@ function renderBotTab(){
   const s=botState(st);
   let title,sub;
   if(s.key==='running'){title='Running';sub=`Updated ${botAgo(st.ts)}${st.trading_day===false?' · no US market today':''}`;}
-  else if(s.key==='offline'){title='Offline';sub=`No sign of life since ${botWhen(s.since)} (${botAgo(s.since)}). The bot window may be closed or the PC asleep. Open positions keep their stop orders at Trading 212.`;}
-  else if(s.key==='late'){title='Didn\'t start';sub=`It should have started ${botWhen(s.since)}. Check that the PC is on and awake. Open positions keep their stop orders at Trading 212.`;}
-  else{title=s.note==='Day finished'?'Done for today':s.note==='Stopped on the PC'?'Stopped on the PC':'Stopped';
+  else if(s.key==='offline'){title='Offline';sub=`No sign of life since ${botWhen(s.since)} (${botAgo(s.since)}). The bot or its server may have stopped. Open positions keep their stop orders at Trading 212.`;}
+  else if(s.key==='late'){title='Didn\'t start';sub=`It should have started ${botWhen(s.since)}. Its server may not have started. Open positions keep their stop orders at Trading 212.`;}
+  else{title=s.note==='Day finished'?'Done for today':s.note==='Stopped on the PC'?'Stopped by hand':'Stopped';
        sub=s.next?`Starts again ${botDay(s.next)} at ${botClock(s.next)}`:'';}
   const flags=[];
   if(st.paused)flags.push(`<span class="bot-flag warn">New buys paused${st.paused.since?' since '+botWhen(Date.parse(st.paused.since)):''}</span>`);
   if(st.halted)flags.push(`<span class="bot-flag bad">Halted: ${botEsc(st.halt_reason||'safety limit')}</span>`);
-  if(st.stop_file)flags.push('<span class="bot-flag bad">STOP file on the PC: no new trades</span>');
+  if(st.stop_file)flags.push('<span class="bot-flag bad">STOP file next to the bot: no new trades</span>');
   if(m.fetch_error)flags.push('<span class="bot-flag warn">Trading 212 didn\'t answer the last check</span>');
   const today=(m.equity!=null&&m.start_equity)?m.equity-m.start_equity:null;
   const todayPct=today!=null?today/m.start_equity*100:null;
@@ -6683,7 +6711,7 @@ function renderBotTab(){
     <div class="bot-money">
       <div><div class="bot-k">Bot money</div><div class="bot-v sval">${botMoney(m.equity,ccy)}</div></div>
       <div><div class="bot-k">Today</div><div class="bot-v sval ${botCls(today)}">${botMoney(today,ccy,true)} <small>${botPct(todayPct)}</small></div></div>
-      <div><div class="bot-k">Lost if every stop hits</div><div class="bot-v sval">${botMoney(m.risk_at_stops,ccy)}</div></div>
+      <div><div class="bot-k">Lost if every ${st.fund?.qty>0?'dip hits its stop':'stop hits'}</div><div class="bot-v sval">${botMoney(m.risk_at_stops,ccy)}</div></div>
     </div></div>`;
 
   // controls
@@ -6694,6 +6722,8 @@ function renderBotTab(){
     <div class="bot-hint">${st.paused?'Resuming needs the bot PIN.':'Pausing stops new buys only. Open positions keep their stop orders, and the bot still sells by its rules.'}</div>
     ${BOT_WAIT?`<div class="bot-ack wait">Sent. Waiting for the bot to pick it up…</div>`:lastAck&&Date.now()-lastAck.ts<6*3600e3?`<div class="bot-ack ${lastAck.ok?'ok':'err'}">${botEsc(lastAck.msg)} · ${botAgo(lastAck.ts)}</div>`:''}
   </div>`;
+
+  h+=botSplitCard(st,ccy);
 
   // plan + schedule | positions + waiting orders
   const p=st.plan||{};
